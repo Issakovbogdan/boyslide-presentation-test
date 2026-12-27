@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f4ff">
+  <title>BoySlide 2027 — интерактивная презентация</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="BoySlide">
+        <span class="brand-mark">B</span>
+        <span>BOYSLIDE<span class="brand-sub"> / 2027</span></span>
+      </a>
+      <div class="top-actions">
+        <span class="chapter-label" id="chapterLabel">ЗНАКОМСТВО</span>
+        <button class="icon-button" id="menuButton" aria-label="Открыть настройки" aria-expanded="false">⋮</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="stage" id="stage" aria-live="polite">
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+        <div class="slide-content" id="slideContent"></div>
+      </div>
+    </main>
+
+    <footer class="bottombar">
+      <div class="progress-area">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-meta"><span id="slideCounter">01 / 24</span><span id="progressPercent">4%</span></div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-button secondary" id="prevButton" disabled>Назад</button>
+        <button class="nav-button primary" id="nextButton">Начать</button>
+      </div>
+    </footer>
+
+    <div class="menu-backdrop" id="menuBackdrop"></div>
+    <aside class="settings-menu" id="settingsMenu" aria-hidden="true">
+      <div class="menu-heading">
+        <div><span class="eyebrow">ПЕРСОНАЛИЗАЦИЯ</span><h2>Настройки</h2></div>
+        <button class="icon-button close-menu" id="closeMenu" aria-label="Закрыть">×</button>
+      </div>
+      <section class="setting-group">
+        <h3>Визуальная тема</h3>
+        <div class="choice-grid theme-choices">
+          <button data-theme-choice="light" class="choice active">Светлая</button>
+          <button data-theme-choice="dark" class="choice">Тёмная</button>
+          <button data-theme-choice="warm" class="choice">Тёплая</button>
+          <button data-theme-choice="cool" class="choice">Холодная</button>
+        </div>
+      </section>
+      <section class="setting-group">
+        <h3>Шрифт</h3>
+        <div class="font-choices">
+          <button data-font-choice="Inter" class="choice active">Inter</button>
+          <button data-font-choice="Arial" class="choice">Arial</button>
+          <button data-font-choice="Georgia" class="choice">Georgia</button>
+          <button data-font-choice="Roboto" class="choice">Roboto</button>
+        </div>
+      </section>
+      <section class="setting-group fullscreen-group">
+        <h3>Экран</h3>
+        <button class="wide-choice" id="fullscreenButton">↗ Развернуть на весь экран</button>
+        <p class="menu-note">Полноэкранный режим зависит от поддержки Telegram и устройства.</p>
+      </section>
+      <p class="menu-footnote">Настройки меняют только оформление, не содержание презентации.</p>
+    </aside>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
